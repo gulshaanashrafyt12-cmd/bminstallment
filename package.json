@@ -1,0 +1,31 @@
+{
+  "name": "installment-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:all": "concurrently -n \"NEXT,BOT\" -c \"cyan,green\" \"next dev\" \"node server/whatsapp-bot.js\"",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "start:all": "concurrently -n \"NEXT,BOT\" -c \"cyan,green\" \"next start -p 3000\" \"node server/whatsapp-bot.js\"",
+    "bot": "node server/whatsapp-bot.js",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "ffmpeg-static": "^5.3.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^0.475.0",
+    "next": "^15.1.7",
+    "pino": "^10.3.1",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.4"
+  }
+}

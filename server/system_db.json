@@ -1,0 +1,370 @@
+{
+  "settings": {
+    "shopName": "Gulshan Mobile Installments...",
+    "phone": "+923097860772",
+    "address": "Brother Mobiles Layyah, Chobara Road, near TDA chock, TDA Colony Hafizabad, Layyah, 31200, Pakistan",
+    "currency": "PKR",
+    "defaultMarkupRate": 20,
+    "defaultPenaltyRate": 0,
+    "waConnected": true,
+    "partnerSplitMode": "50-50",
+    "activeVoiceId": "elevenlabs_7qBNUtXRGP0jPi0H4r8k",
+    "savedVoices": [
+      {
+        "id": "elevenlabs_7qBNUtXRGP0jPi0H4r8k",
+        "name": "Urdu Natural Male (Bhai Voice - Default)",
+        "isDefault": true
+      },
+      {
+        "id": "elevenlabs_TX3LPaxmHKxFdv7VOQHJ",
+        "name": "Urdu Professional Announcer"
+      },
+      {
+        "id": "elevenlabs_21m00Tcm4TlvDq8ikWAM",
+        "name": "Urdu / English Female Voice"
+      },
+      {
+        "id": "elevenlabs_cgSgspJ2msm6clMCkdW9",
+        "name": "girl"
+      }
+    ]
+  },
+  "customers": [
+    {
+      "id": "cust-1",
+      "name": "Tariq Mehmood",
+      "phone": "+923097860772",
+      "cnic": "42201-1928374-1",
+      "address": "House # 45, Block 13-D, Gulshan-e-Iqbal, Karachi",
+      "occupation": "Government Employee",
+      "guarantorName": "Kamran Ali (Bhai)",
+      "guarantorPhone": "+923035577827",
+      "guarantorCnic": "42201-8877665-3",
+      "guarantorAddress": "Same Address",
+      "createdAt": 1781508721948,
+      "username": "860772",
+      "password": "123456"
+    },
+    {
+      "id": "cust-2",
+      "name": "Rizwan Ashraf",
+      "phone": "+923035577827",
+      "cnic": "42101-5544991-3",
+      "address": "Flat 302, Al-Noor Heights, Johar Town, Karachi",
+      "occupation": "Private Job",
+      "guarantorName": "Rashid Khan (Dost)",
+      "guarantorPhone": "+923097860772",
+      "guarantorCnic": "42101-7788990-5",
+      "guarantorAddress": "Gulistan-e-Johar Block 7",
+      "createdAt": 1783236721948,
+      "updatedAt": 1786693945475,
+      "username": "577827",
+      "password": "123456"
+    },
+    {
+      "id": "cust-3",
+      "name": "Muhammad Imran",
+      "phone": "+923097860772",
+      "cnic": "42301-4455667-7",
+      "address": "House # 12, Street 4, Federal B Area, Karachi",
+      "occupation": "Shopkeeper",
+      "guarantorName": "Saeed Anwar",
+      "guarantorPhone": "0300-3344556",
+      "guarantorCnic": "42301-3344556-9",
+      "guarantorAddress": "Federal B Area Block 14",
+      "createdAt": 1784964721948,
+      "username": "860772",
+      "password": "123456"
+    }
+  ],
+  "stock": [
+    {
+      "id": "mob-1",
+      "brand": "Samsung",
+      "modelName": "Galaxy A15",
+      "ramRom": "6GB / 128GB",
+      "color": "Light Blue",
+      "imei": "864201049281720",
+      "purchasePrice": 42000,
+      "cashPrice": 46000,
+      "installmentBasePrice": 48000,
+      "quantity": 5,
+      "status": "available"
+    },
+    {
+      "id": "mob-2",
+      "brand": "Infinix",
+      "modelName": "Hot 40 Pro",
+      "ramRom": "8GB / 256GB",
+      "color": "Horizon Gold",
+      "imei": "864201049281999",
+      "purchasePrice": 38000,
+      "cashPrice": 41000,
+      "installmentBasePrice": 43000,
+      "quantity": 8,
+      "status": "available"
+    },
+    {
+      "id": "mob-3",
+      "brand": "Vivo",
+      "modelName": "Y28",
+      "ramRom": "8GB / 128GB",
+      "color": "Agate Green",
+      "imei": "864201049281888",
+      "purchasePrice": 46000,
+      "cashPrice": 50000,
+      "installmentBasePrice": 53000,
+      "quantity": 4,
+      "status": "available"
+    },
+    {
+      "id": "mob-4",
+      "brand": "Tecno",
+      "modelName": "Spark 20 Pro",
+      "ramRom": "8GB / 256GB",
+      "color": "Moonlit Black",
+      "imei": "864201049281333",
+      "purchasePrice": 39000,
+      "cashPrice": 43000,
+      "installmentBasePrice": 45000,
+      "quantity": 6,
+      "status": "available"
+    },
+    {
+      "id": "mob-5",
+      "brand": "Apple",
+      "modelName": "iPhone 13 (Non PTA)",
+      "ramRom": "128GB",
+      "color": "Midnight",
+      "imei": "354201049281111",
+      "purchasePrice": 115000,
+      "cashPrice": 125000,
+      "installmentBasePrice": 132000,
+      "quantity": 2,
+      "status": "available"
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-1",
+      "planNumber": "GMI-2026-001",
+      "customerId": "cust-1",
+      "customerName": "Tariq Mehmood",
+      "customerPhone": "+923097860772",
+      "stockId": "mob-1",
+      "mobileTitle": "Samsung Galaxy A15 (6GB / 128GB)",
+      "imei": "864201049281720",
+      "mobilePrice": 48000,
+      "downPayment": 15000,
+      "financedPrincipal": 33000,
+      "markupPercent": 20,
+      "totalMarkup": 3300,
+      "totalPayable": 36300,
+      "monthlyInstallment": 6050,
+      "months": 6,
+      "startDate": 1781076721948,
+      "agentId": "agent-1",
+      "partnerId": "part-1",
+      "status": "active",
+      "schedule": [
+        {
+          "installmentNumber": 1,
+          "dueDate": 1783668721948,
+          "amountDue": 6050,
+          "amountPaid": 6050,
+          "paidDate": 1783755121948,
+          "status": "paid",
+          "receiptNumber": "REC-1001"
+        },
+        {
+          "installmentNumber": 2,
+          "dueDate": 1786260721948,
+          "amountDue": 6050,
+          "amountPaid": 6050,
+          "paidDate": 1786347121948,
+          "status": "paid",
+          "receiptNumber": "REC-1002"
+        },
+        {
+          "installmentNumber": 3,
+          "dueDate": 1788852721948,
+          "amountDue": 6050,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "unpaid",
+          "receiptNumber": null
+        },
+        {
+          "installmentNumber": 4,
+          "dueDate": 1791444721948,
+          "amountDue": 6050,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "unpaid",
+          "receiptNumber": null
+        },
+        {
+          "installmentNumber": 5,
+          "dueDate": 1794036721948,
+          "amountDue": 6050,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "unpaid",
+          "receiptNumber": null
+        },
+        {
+          "installmentNumber": 6,
+          "dueDate": 1796628721948,
+          "amountDue": 6050,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "unpaid",
+          "receiptNumber": null
+        }
+      ]
+    },
+    {
+      "id": "plan-2",
+      "planNumber": "GMI-2026-002",
+      "customerId": "cust-2",
+      "customerName": "Zeeshan Farooq",
+      "customerPhone": "+923035577827",
+      "stockId": "mob-3",
+      "mobileTitle": "Vivo Y28 (8GB / 128GB)",
+      "imei": "864201049281888",
+      "mobilePrice": 53000,
+      "downPayment": 15000,
+      "financedPrincipal": 38000,
+      "markupPercent": 20,
+      "totalMarkup": 7600,
+      "totalPayable": 45600,
+      "monthlyInstallment": 3800,
+      "months": 12,
+      "startDate": 1783668721948,
+      "agentId": "agent-2",
+      "partnerId": "part-2",
+      "status": "active",
+      "schedule": [
+        {
+          "installmentNumber": 1,
+          "dueDate": 1786260721948,
+          "amountDue": 3800,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "overdue",
+          "receiptNumber": null
+        },
+        {
+          "installmentNumber": 2,
+          "dueDate": 1788852721948,
+          "amountDue": 3800,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "unpaid",
+          "receiptNumber": null
+        },
+        {
+          "installmentNumber": 3,
+          "dueDate": 1791444721948,
+          "amountDue": 3800,
+          "amountPaid": 0,
+          "paidDate": null,
+          "status": "unpaid",
+          "receiptNumber": null
+        }
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-1",
+      "receiptNumber": "REC-1001",
+      "planId": "plan-1",
+      "customerId": "cust-1",
+      "customerName": "Tariq Mehmood",
+      "mobileTitle": "Samsung Galaxy A15",
+      "installmentNumber": 1,
+      "amount": 6050,
+      "date": 1783755121948,
+      "paymentMethod": "Cash",
+      "receivedBy": "Gulshan Ahmed"
+    },
+    {
+      "id": "pay-2",
+      "receiptNumber": "REC-1002",
+      "planId": "plan-1",
+      "customerId": "cust-1",
+      "customerName": "Tariq Mehmood",
+      "mobileTitle": "Samsung Galaxy A15",
+      "installmentNumber": 2,
+      "amount": 6050,
+      "date": 1786347121948,
+      "paymentMethod": "Cash",
+      "receivedBy": "Gulshan Ahmed"
+    }
+  ],
+  "partners": [
+    {
+      "id": "part-1",
+      "name": "Gulshan Ahmed",
+      "phone": "0300-9876543",
+      "cnic": "42101-1234567-1",
+      "investedAmount": 1500000,
+      "profitSharePercent": 50,
+      "joinedDate": 1778916721948,
+      "username": "gulshanahmed",
+      "password": "partner123"
+    },
+    {
+      "id": "part-2",
+      "name": "Muhammad Asif",
+      "phone": "0321-7654321",
+      "cnic": "42101-7654321-2",
+      "investedAmount": 1500000,
+      "profitSharePercent": 50,
+      "joinedDate": 1778916721948,
+      "username": "muhammadasif",
+      "password": "partner123"
+    }
+  ],
+  "withdrawals": [
+    {
+      "id": "wdraw-1",
+      "partnerId": "part-1",
+      "partnerName": "Gulshan Ahmed",
+      "amount": 30000,
+      "date": 1785396721948,
+      "reason": "Gharelu Kharcha"
+    },
+    {
+      "id": "wdraw-2",
+      "partnerId": "part-2",
+      "partnerName": "Muhammad Asif",
+      "amount": 30000,
+      "date": 1785396721948,
+      "reason": "Monthly Draw"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-1",
+      "name": "Hamza Khan",
+      "phone": "0333-1122334",
+      "cnic": "42101-9988776-5",
+      "commissionPercent": 2,
+      "joinedDate": 1781508721948,
+      "username": "hamzakhan",
+      "password": "agent123"
+    },
+    {
+      "id": "agent-2",
+      "name": "Bilal Qureshi",
+      "phone": "0345-5544332",
+      "cnic": "42101-5544332-1",
+      "commissionPercent": 2.5,
+      "joinedDate": 1782804721948,
+      "username": "bilalqureshi",
+      "password": "agent123"
+    }
+  ]
+}

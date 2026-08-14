@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+
+# Production & temp
+build/
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment files
+.env*.local
+.env
+
+# WhatsApp bot session data (Keep private credentials safe)
+wa_auth_session/
+server/wa_auth_session/
+*wa_auth_session*
+
+# Vercel
+.vercel
