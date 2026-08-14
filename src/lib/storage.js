@@ -463,3 +463,34 @@ export function resetAllDataToDefault() {
     }
   });
 }
+
+export function wipeAllDataCompletely() {
+  if (typeof window === 'undefined') return;
+  localStorage.clear();
+  const emptyDefaults = {
+    settings: {
+      shopName: 'Brother Mobiles Shop Layyah',
+      phone: '+923097860772',
+      address: 'Shop # 12, Main Mobile Market, Layyah',
+      annualMarkupRate: 20,
+      lateFeeGraceDays: 5,
+      defaultFinePerDay: 50,
+      activeVoiceId: 'elevenlabs_7qBNUtXRGP0jPi0H4r8k',
+      savedVoices: SEED_DATA.settings.savedVoices,
+    },
+    customers: [],
+    stock: [],
+    plans: [],
+    payments: [],
+    partners: [],
+    withdrawals: [],
+    agents: [],
+    templates: SEED_DATA.templates,
+  };
+  Object.entries(STORAGE_KEYS).forEach(([name, key]) => {
+    const defaultVal = emptyDefaults[name.toLowerCase()] || [];
+    localStorage.setItem(key, JSON.stringify(defaultVal));
+  });
+  return emptyDefaults;
+}
+

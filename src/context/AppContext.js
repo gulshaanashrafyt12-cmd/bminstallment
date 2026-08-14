@@ -8,6 +8,7 @@ import {
   getFullBackupJSON,
   restoreFromJSON,
   resetAllDataToDefault,
+  wipeAllDataCompletely,
 } from '@/lib/storage';
 import { refreshScheduleStatuses } from '@/lib/calculations';
 import { saveToFirebase, loadFromFirebase, subscribeToFirebase } from '@/lib/firebase';
@@ -808,6 +809,58 @@ Aap is link par ja kar apna hisab kitab aur records live check kar sakte hain. S
     showToast('Sara data default par reset ho gaya!', 'info');
   };
 
+  const handleWipeAllData = (confirmationCode) => {
+    const cleanCode = (confirmationCode || '').trim().toLowerCase();
+    if (cleanCode !== 'shani123' && cleanCode !== 'delete all data') {
+      showToast('Ghalat Password! Data wipe nahi hua.', 'danger');
+      return false;
+    }
+
+    // 1. Wipe local storage
+    const emptyDefaults = wipeAllDataCompletely();
+
+    // 2. Clear state
+    setSettings(emptyDefaults.settings);
+    setCustomers([]);
+    setStock([]);
+    setPlans([]);
+    setPayments([]);
+    setPartners([]);
+    setWithdrawals([]);
+    setAgents([]);
+    setTemplates(emptyDefaults.templates);
+
+    // 3. Clear Firebase Cloud collections
+    try {
+      saveToFirebase('settings', emptyDefaults.settings);
+      saveToFirebase('customers', []);
+      saveToFirebase('stock', []);
+      saveToFirebase('plans', []);
+      saveToFirebase('payments', []);
+      saveToFirebase('partners', []);
+      saveToFirebase('withdrawals', []);
+      saveToFirebase('agents', []);
+      saveToFirebase('templates', emptyDefaults.templates);
+    } catch (e) {
+      console.warn('[Firebase Wipe Error]:', e);
+    }
+
+    // 4. Sync blank data to bot backend
+    syncWithBotBackend({
+      settings: emptyDefaults.settings,
+      customers: [],
+      stock: [],
+      plans: [],
+      payments: [],
+      partners: [],
+      withdrawals: [],
+      agents: [],
+    });
+
+    showToast('Mukammal DataBase aur tamam records 100% saaf (Wiped) ho gaye!', 'success');
+    return true;
+  };
+
   const handleRestoreData = (jsonStr) => {
     const ok = restoreFromJSON(jsonStr);
     if (ok) {
@@ -883,6 +936,7 @@ Aap is link par ja kar apna hisab kitab aur records live check kar sakte hain. S
         updateAgent,
         deleteAgent,
         handleResetData,
+        handleWipeAllData,
         handleRestoreData,
         getFullBackupJSON,
       }}

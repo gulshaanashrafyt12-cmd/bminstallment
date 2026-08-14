@@ -18,6 +18,9 @@ import {
   Save,
   Cloud,
   Database,
+  Trash2,
+  Lock,
+  ShieldAlert,
 } from 'lucide-react';
 
 export default function SettingsPage() {
@@ -28,8 +31,12 @@ export default function SettingsPage() {
     getFullBackupJSON,
     handleRestoreData,
     handleResetData,
+    handleWipeAllData,
     askConfirm,
   } = useApp();
+
+  const [showWipeModal, setShowWipeModal] = useState(false);
+  const [wipeCode, setWipeCode] = useState('');
 
   const [formData, setFormData] = useState({
     shopName: settings.shopName || '',
@@ -251,27 +258,132 @@ export default function SettingsPage() {
 
               <hr style={{ margin: '18px 0', borderColor: 'var(--border)' }} />
 
-              <div style={{ textAlign: 'right' }}>
+              {/* Dangerous Data Wipe Zone */}
+              <div
+                style={{
+                  background: 'rgba(239, 68, 68, 0.06)',
+                  border: '1.5px dashed var(--danger)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '14px',
+                  marginTop: '12px',
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1 font-bold" style={{ color: 'var(--danger)', fontSize: 13 }}>
+                  <ShieldAlert size={16} />
+                  <span>Khatra Zone: Mukammal DataBase Saaf Karein (Clear All Data)</span>
+                </div>
+                <p style={{ fontSize: 11.5, color: 'var(--text-muted)', marginBottom: 12 }}>
+                  Is option se tamam Customers, Mobile Stock, Installments, Payments aur Cloud Database ka sara data permanent delete ho jayega. Ghalti se bachne ke liye password zaroori hai.
+                </p>
+
                 <button
                   type="button"
-                  onClick={() =>
-                    askConfirm({
-                      title: 'Tamam Data Reset Karein?',
-                      message:
-                        'Kya aap waqai sara record saaf kar ke sample default data par lana chahte hain? Puraani entries khatam ho jayengi.',
-                      onConfirm: handleResetData,
-                    })
-                  }
-                  className="btn btn-secondary btn-sm"
-                  style={{ color: 'var(--danger)', borderColor: 'var(--danger-border)' }}
+                  onClick={() => {
+                    setWipeCode('');
+                    setShowWipeModal(true);
+                  }}
+                  className="btn btn-sm w-full font-bold"
+                  style={{
+                    background: 'var(--danger)',
+                    color: '#fff',
+                    borderColor: 'var(--danger)',
+                  }}
                 >
-                  <RefreshCw size={13} />
-                  <span>Reset All Data (Default)</span>
+                  <Trash2 size={14} />
+                  <span>Wipe All Data (Mukammal Data Delete Karein)</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Security Confirmation Modal for Data Wipe */}
+        {showWipeModal && (
+          <div className="modal-overlay">
+            <div className="modal-content" style={{ maxWidth: 450 }}>
+              <div className="modal-header" style={{ borderBottomColor: 'var(--danger-border)' }}>
+                <div className="flex items-center gap-2" style={{ color: 'var(--danger)' }}>
+                  <ShieldAlert size={20} />
+                  <span style={{ fontWeight: 800 }}>MUKAMMAL DATA DELETE CONFIRMATION</span>
+                </div>
+                <button
+                  type="button"
+                  className="modal-close"
+                  onClick={() => setShowWipeModal(false)}
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div className="modal-body">
+                <div
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.1)',
+                    border: '1px solid var(--danger)',
+                    borderRadius: 8,
+                    padding: 12,
+                    marginBottom: 16,
+                    fontSize: 12.5,
+                    lineHeight: 1.5,
+                    color: 'var(--text-main)',
+                  }}
+                >
+                  ⚠️ <strong>Khabardar:</strong> Yeh amal wapis nahi ho sakta! Tamam customers, hisab kitab, installments, stock aur Firebase Cloud ka sara data <strong>100% Delete</strong> ho jayega.
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" style={{ fontWeight: 700 }}>
+                    Tauseeq Ke Liye Neechay <span style={{ color: 'var(--danger)', fontFamily: 'monospace', fontSize: 14 }}>shani123</span> Likhein:
+                  </label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="Yahan shani123 likhein..."
+                    value={wipeCode}
+                    onChange={(e) => setWipeCode(e.target.value)}
+                    autoFocus
+                    style={{
+                      borderColor: wipeCode.trim().toLowerCase() === 'shani123' ? 'var(--danger)' : 'var(--border)',
+                      fontWeight: 700,
+                      letterSpacing: 1,
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="modal-footer" style={{ justifyContent: 'space-between' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setShowWipeModal(false)}
+                >
+                  Cancel (Ruk Jayein)
+                </button>
+
+                <button
+                  type="button"
+                  className="btn font-bold"
+                  disabled={wipeCode.trim().toLowerCase() !== 'shani123'}
+                  style={{
+                    background: wipeCode.trim().toLowerCase() === 'shani123' ? 'var(--danger)' : 'var(--border)',
+                    color: '#fff',
+                    cursor: wipeCode.trim().toLowerCase() === 'shani123' ? 'pointer' : 'not-allowed',
+                    opacity: wipeCode.trim().toLowerCase() === 'shani123' ? 1 : 0.5,
+                  }}
+                  onClick={() => {
+                    const ok = handleWipeAllData(wipeCode);
+                    if (ok) {
+                      setShowWipeModal(false);
+                    }
+                  }}
+                >
+                  <Trash2 size={14} />
+                  <span>Haan, Sara Data Delete Karein</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </main>
     </>
   );
