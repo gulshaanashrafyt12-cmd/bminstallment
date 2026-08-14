@@ -10,6 +10,7 @@ import {
   resetAllDataToDefault,
 } from '@/lib/storage';
 import { refreshScheduleStatuses } from '@/lib/calculations';
+import { saveToFirebase, loadFromFirebase, subscribeToFirebase } from '@/lib/firebase';
 
 const AppContext = createContext(null);
 const BOT_API = 'http://localhost:3001';
@@ -139,12 +140,74 @@ export function AppProvider({ children }) {
       const found = loadedTpl.find((lt) => lt.id === st.id);
       return found ? { ...st, ...found, voiceContent: found.voiceContent || st.voiceContent } : st;
     });
+    setTemplates(mergedTpl);
     const loadedContacts = loadCollection('gmi_wa_contacts', [
       { id: 'wa-1', name: 'Hamza Khan', phone: '+923097860772', notes: 'Reseller / VIP' },
       { id: 'wa-2', name: 'Bilal Qureshi', phone: '+923035577827', notes: 'Partner Contact' },
     ]);
     setCustomContacts(loadedContacts);
     setMounted(true);
+
+    // Sync with Firebase Firestore on Mount
+    (async () => {
+      try {
+        const fbSettings = await loadFromFirebase('settings', null);
+        if (fbSettings) setSettings(fbSettings);
+
+        const fbCustomers = await loadFromFirebase('customers', null);
+        if (fbCustomers) setCustomers(fbCustomers);
+
+        const fbStock = await loadFromFirebase('stock', null);
+        if (fbStock) setStock(fbStock);
+
+        const fbPlans = await loadFromFirebase('plans', null);
+        if (fbPlans) setPlans(fbPlans);
+
+        const fbPayments = await loadFromFirebase('payments', null);
+        if (fbPayments) setPayments(fbPayments);
+
+        const fbPartners = await loadFromFirebase('partners', null);
+        if (fbPartners) setPartners(fbPartners);
+
+        const fbWithdrawals = await loadFromFirebase('withdrawals', null);
+        if (fbWithdrawals) setWithdrawals(fbWithdrawals);
+
+        const fbAgents = await loadFromFirebase('agents', null);
+        if (fbAgents) setAgents(fbAgents);
+
+        const fbTemplates = await loadFromFirebase('templates', null);
+        if (fbTemplates) setTemplates(fbTemplates);
+
+        // Initial sync from local to Firebase if Firebase is empty
+        if (!fbCustomers) {
+          saveToFirebase('settings', loadedSettings);
+          saveToFirebase('customers', loadedCust);
+          saveToFirebase('stock', loadedStock);
+          saveToFirebase('plans', loadedPlans);
+          saveToFirebase('payments', loadedPay);
+          saveToFirebase('partners', loadedPart);
+          saveToFirebase('withdrawals', loadedWdraw);
+          saveToFirebase('agents', loadedAg);
+          saveToFirebase('templates', mergedTpl);
+        }
+      } catch (fbErr) {
+        console.warn('[Firebase Cloud Sync] Offline/Initial:', fbErr.message);
+      }
+    })();
+
+    // Realtime listeners from Firebase Cloud
+    const unsubCustomers = subscribeToFirebase('customers', (data) => {
+      if (data && Array.isArray(data)) setCustomers(data);
+    });
+    const unsubPlans = subscribeToFirebase('plans', (data) => {
+      if (data && Array.isArray(data)) setPlans(data);
+    });
+    const unsubPayments = subscribeToFirebase('payments', (data) => {
+      if (data && Array.isArray(data)) setPayments(data);
+    });
+    const unsubStock = subscribeToFirebase('stock', (data) => {
+      if (data && Array.isArray(data)) setStock(data);
+    });
 
     syncWithBotBackend({
       settings: loadedSettings,
@@ -156,9 +219,16 @@ export function AppProvider({ children }) {
       withdrawals: loadedWdraw,
       agents: loadedAg,
     });
+
+    return () => {
+      unsubCustomers();
+      unsubPlans();
+      unsubPayments();
+      unsubStock();
+    };
   }, []);
 
-  // Save changes
+  // Save changes locally and to Firebase Cloud
   useEffect(() => {
     if (!mounted) return;
     saveCollection('gmi_settings', settings);
@@ -170,6 +240,17 @@ export function AppProvider({ children }) {
     saveCollection('gmi_withdrawals', withdrawals);
     saveCollection('gmi_agents', agents);
     saveCollection('gmi_templates', templates);
+
+    // Save to Firebase Cloud Firestore
+    saveToFirebase('settings', settings);
+    saveToFirebase('customers', customers);
+    saveToFirebase('stock', stock);
+    saveToFirebase('plans', plans);
+    saveToFirebase('payments', payments);
+    saveToFirebase('partners', partners);
+    saveToFirebase('withdrawals', withdrawals);
+    saveToFirebase('agents', agents);
+    saveToFirebase('templates', templates);
 
     syncWithBotBackend({
       settings,

@@ -16,6 +16,8 @@ import {
   AlertTriangle,
   Shield,
   Save,
+  Cloud,
+  Database,
 } from 'lucide-react';
 
 export default function SettingsPage() {
@@ -183,9 +185,30 @@ export default function SettingsPage() {
             </div>
 
             <div className="card-body">
-              <p style={{ fontSize: 13, color: 'var(--text-main)', marginBottom: 16 }}>
-                Aapka mukammal data (customers, mobiles stock, installments, payments, aur partners ka
-                record) mahfooz rehta hai. Kisi bhi waqt 1-click backup file download karein:
+              {/* Firebase Cloud Sync Status Box */}
+              <div
+                style={{
+                  background: 'var(--surface-alt)',
+                  border: '1.5px solid var(--success)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '12px 14px',
+                  marginBottom: 16,
+                }}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center gap-1.5 font-bold" style={{ color: 'var(--success)', fontSize: 13 }}>
+                    <Cloud size={16} />
+                    <span>Firebase Cloud Database (Active & Linked)</span>
+                  </div>
+                  <span className="badge badge-green" style={{ fontSize: 9 }}>ONLINE REALTIME</span>
+                </div>
+                <p style={{ fontSize: 11.5, color: 'var(--text-muted)', margin: 0 }}>
+                  Project ID: <strong>installmentsbm</strong> • Tamam customers, stock, plans aur payments ka data Firebase Cloud par live mehfooz ho raha hai.
+                </p>
+              </div>
+
+              <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginBottom: 16 }}>
+                Aap kisi bhi waqt apne poore software ka data JSON file mein download kar ke apne computer ya USB mein mehfooz kar sakte hain.
               </p>
 
               <button onClick={handleDownloadBackup} className="btn btn-primary w-full mb-3">
